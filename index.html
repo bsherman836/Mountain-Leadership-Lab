@@ -115,29 +115,27 @@
   .menu-toggle { display: none; }
 
   /* ---------- Hero ---------- */
-  .hero { background: linear-gradient(to bottom, var(--baby) 0%, var(--baby) 63%, var(--deepblue) 63%, var(--deepblue) 100%); position: relative; overflow: hidden; }
+  .hero { background: linear-gradient(to bottom, var(--baby) 0%, var(--baby) 84%, var(--deepblue) 84%, var(--deepblue) 100%); position: relative; overflow: hidden; min-height: max(660px, 36vw); }
   .hero::after {
     content: ""; position: absolute; right: -120px; top: -80px;
     width: 380px; height: 380px; opacity: 0.5;
     background: radial-gradient(circle at center, rgba(79,139,192,0.18), transparent 70%);
   }
-  .hero-inner { padding: 58px 28px 46px; position: relative; z-index: 2; }
+  .hero-inner { padding: 58px 28px 0; position: relative; z-index: 2; }
   .hero-top {
-    display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 40px; align-items: end;
-    margin-bottom: 74px;
+    display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 40px;
+    align-items: end; min-height: 600px; margin-bottom: 0;
   }
+  .hero-copy { align-self: start; padding-top: 8px; padding-bottom: 0; position: relative; z-index: 2; }
   .hero h1 { font-size: clamp(2.8rem, 6vw, 5.1rem); color: var(--pine-deep); }
   .hero h1 .line2 { color: var(--moss); white-space: nowrap; }
-  .hero-side { padding-bottom: 8px; }
-  .hero-side p { color: var(--pine-deep); font-size: 1rem; margin-bottom: 20px; max-width: 400px; }
-  .hero-media {
-    border-radius: 22px; overflow: hidden; box-shadow: var(--shadow);
-    aspect-ratio: 16 / 7.2;
-  }
-  .hero-media img { width: 100%; height: 100%; object-fit: cover; }
+  .hero-copy p { color: var(--pine-deep); font-size: 1.05rem; margin: 24px 0 26px; max-width: 440px; }
+  .hero-copy .btn { margin-bottom: 60px; }
+  .hero-scene { position: absolute; left: 0; right: 0; bottom: 0; width: 100%; z-index: 1; pointer-events: none; }
+  .hero-mtn { width: 100%; height: auto; display: block; }
 
   /* ---------- Trust strip ---------- */
-  .trust { background: var(--deepblue); padding: 40px 0 44px; }
+  .trust { background: var(--deepblue); padding: 40px 0 34px; }
   .trust p { text-align: center; color: rgba(233,238,240,0.65); font-size: 0.88rem; margin-bottom: 22px; }
   .logos {
     display: flex; flex-wrap: wrap; justify-content: center; gap: 46px;
@@ -149,10 +147,10 @@
   }
 
   /* ---------- Intro / meet ---------- */
-  .meet { padding: 78px 0; background: var(--deepblue); }
+  .meet { padding: 78px 0; background: var(--deepblue); margin-top: -120px; }
   .meet-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: center; }
   .meet .eyebrow { color: var(--sage); }
-  .meet h2 { font-size: clamp(2rem, 3.6vw, 3rem); color: var(--cream); margin: 14px 0 22px; }
+  .meet h2 { font-size: clamp(2rem, 3.6vw, 3rem); color: var(--cream); margin: 14px 0 47px; }
   .feature { display: flex; gap: 14px; margin-bottom: 20px; }
   .feature .ic {
     flex: none; width: 40px; height: 40px; border-radius: 11px;
@@ -329,7 +327,9 @@
     .playbook-media { order: -1; }
     .testi-panel { padding: 34px 22px 38px; }
     .foot-grid { grid-template-columns: 1fr 1fr; }
-    .hero-media { aspect-ratio: 16/10; }
+    .hero-top { min-height: 0; }
+    .hero-copy { padding-bottom: 24px; }
+    .hero-flag img { width: min(300px, 78%); }
     .cta-inner { padding: 40px 26px; }
     .quote-portrait { aspect-ratio: 4/3; }
   }
@@ -359,33 +359,16 @@
 <section class="hero" id="home">
   <div class="wrap hero-inner">
     <div class="hero-top">
-      <div>
+      <div class="hero-copy">
         <span class="eyebrow">Lead higher</span>
-        <h1>The best<br>leaders never<br><span class="line2">stop climbing.</span></h1>
-      </div>
-      <div class="hero-side">
+        <h1>The best leaders<br><span class="line2">never stop climbing.</span></h1>
         <p>Leadership is a journey, not a destination. We help leaders navigate challenges, build stronger teams, and reach new heights together.</p>
         <a href="#contact" class="btn">Book A Free Call <span class="chip">→</span></a>
       </div>
     </div>
-    <div class="hero-media">
-      <img src="https://images.unsplash.com/photo-1521737604893-d14cc237f11d?auto=format&fit=crop&w=1600&q=80" alt="Leadership team collaborating around a table" />
-    </div>
   </div>
-</section>
-
-<!-- ===== Trust strip ===== -->
-<section class="trust">
-  <div class="wrap">
-    <p>Trusted by 500+ leaders and teams worldwide</p>
-    <div class="logos">
-      <span>Northpeak</span>
-      <span>Summit&Co</span>
-      <span>Ridgeline</span>
-      <span>Basecamp</span>
-      <span>Alpine</span>
-      <span>Trailhead</span>
-    </div>
+  <div class="hero-scene" aria-hidden="true">
+    <img class="hero-mtn" src="images/hero-mountain.png" alt="" />
   </div>
 </section>
 
@@ -413,7 +396,6 @@
         </span>
         <div><h4>Trusted Partnership</h4><p>Leadership can feel isolating. Leah provides an honest, supportive space where leaders can reflect, grow, and move forward with confidence.</p></div>
       </div>
-      <a href="#contact" class="btn">Schedule a Session <span class="chip">→</span></a>
     </div>
     <div class="meet-media">
       <img src="images/leah.jpg" alt="Leah Weiss" />
